@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Grade System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8eef5;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 300px;
+            margin: 80px auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 12px;
+            width: 85%;
+            margin: 15px 0;
+        }
+
+        button {
+            background: #263849;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            cursor: pointer;
+        }
+
+        h2 {
+            color: #263849;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="box">
+
+    <h2>Student Grade System</h2>
+
+    <h3 id="question">Enter Student Name</h3>
+
+    <input type="text" id="answer" placeholder="Student Name">
+
+    <br>
+
+    <button onclick="nextStep()">Next</button>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+let name = "";
+let marks = [];
+let courses = ["Mathematics", "Physics", "Geography", "History"];
+let step = 0;
+
+function nextStep() {
+
+    let value = document.getElementById("answer").value;
+
+    if (value == "") {
+        document.getElementById("result").innerHTML =
+        "Please enter your answer!";
+        return;
+    }
+
+    if (step == 0) {
+
+        name = value;
+
+        document.getElementById("question").innerHTML =
+        "Enter " + courses[0] + " Grade";
+
+        document.getElementById("answer").value = "";
+        document.getElementById("answer").type = "number";
+        document.getElementById("answer").placeholder = "Enter mark";
+
+        step++;
+        document.getElementById("result").innerHTML = "";
+    }
+
+    else {
+
+        let mark = Number(value);
+
+        if (mark < 0 || mark > 100) {
+            document.getElementById("result").innerHTML =
+            "Enter a mark between 0 and 100!";
+            return;
+        }
+
+        marks.push(mark);
+        step++;
+
+        document.getElementById("answer").value = "";
+
+        if (step <= 4) {
+
+            document.getElementById("question").innerHTML =
+            "Enter " + courses[step - 1] + " Grade";
+
+        }
+
+        else {
+
+            let total = marks[0] + marks[1] + marks[2] + marks[3];
+            let average = total / 4;
+            let gpa = average / 25;
+
+            let performance;
+
+            if (average >= 70) {
+                performance = "GOOD";
+            }
+            else if (average >= 50) {
+                performance = "MIDDLE";
+            }
+            else {
+                performance = "BAD";
+            }
+
+            document.getElementById("question").innerHTML =
+            "Student Final Report";
+
+            document.getElementById("answer").style.display = "none";
+            document.querySelector("button").style.display = "none";
+
+            document.getElementById("result").innerHTML =
+            "Name: " + name + "<br><br>" +
+            "Mathematics: " + marks[0] + "<br>" +
+            "Physics: " + marks[1] + "<br>" +
+            "Geography: " + marks[2] + "<br>" +
+            "History: " + marks[3] + "<br><br>" +
+            "Total: " + total + "<br>" +
+            "Average: " + average.toFixed(2) + "<br>" +
+            "GPA: " + gpa.toFixed(2) + "<br>" +
+            "Performance: " + performance;
+        }
+    }
+}
+
+</script>
+
+</body>
+</html>
